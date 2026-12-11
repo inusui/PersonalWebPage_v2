@@ -3,18 +3,19 @@ name: Deploy to Firebase
 on:
   push:
     branches:
-      - deploy
+      - master
+  workflow_dispatch:
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
     - name: Check out repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
 
     - name: Set up Node.js
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v4
       with:
         node-version: '24'
 
@@ -24,10 +25,43 @@ jobs:
     - name: Build Angular app
       run: npm run build:prod
 
-    - name: Install Firebase CLI
-      run: npm install -g firebase-tools
-
     - name: Deploy to Firebase Hosting
-      run: firebase deploy --token "${FIREBASE_TOKEN}"
+      run: npx --yes firebase-tools deploy --only hosting --non-interactive
       env:
-       FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+
+  release:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Check out repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Calculate version bump
+      id: bump
+      run: echo "type=$(python3 .github/scripts/bump_type.py)" >> "$GITHUB_OUTPUT"
+      env:
+        BEFORE: ${{ github.event.before }}
+        AFTER: ${{ github.sha }}
+
+    - name: Bump version, tag and push
+      if: steps.bump.outputs.type != 'none'
+      run: |
+        npm version "${{ steps.bump.outputs.type }}" --no-git-tag-version
+        VERSION=$(node -p "require('./package.json').version")
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add package.json
+        git commit -m "chore(release): v${VERSION} [skip ci]"
+        git tag "v${VERSION}"
+        git push origin HEAD --follow-tags
