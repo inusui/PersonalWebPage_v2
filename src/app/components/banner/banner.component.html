@@ -1,16 +1,15 @@
-<div class="content">
-  <div class="profile">
-    <div class="profile-info">
-      <h1> {{ privateData.name }} <i> {{ privateData.alias }}</i></h1>
-      <div class="line">
-        <p>Soy un programador que disfruta creando proyectos. Trabajo con tecnologías
-          como Angular, Java, Python y AWS para integrar servicios en la nube, siempre buscando aprender y mejorar.
-          Además, soy organizado y meticuloso, lo que me permite ofrecer soluciones eficaces y mantener la eficiencia en
-          mis proyectos.
-        </p>
-        <img src="../../../assets/images/MyPic.png" class="MyPic">
-      </div>
-      <p class="details">Software Developer | Panama </p>
+<section class="hero">
+  <img src="assets/images/MyPic.png" class="my-pic" alt="Foto de {{ privateData.name }}">
+  <div class="hero-info">
+    <span class="eyebrow">Software Developer · Panamá</span>
+    <h1>{{ privateData.name }} <i>{{ privateData.alias }}</i></h1>
+    <p>Soy un programador que disfruta creando proyectos. Trabajo con tecnologías
+      como Angular, Java, Python y AWS para integrar servicios en la nube, siempre buscando aprender y mejorar.
+      Además, soy organizado y meticuloso, lo que me permite ofrecer soluciones eficaces y mantener la eficiencia en
+      mis proyectos.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="assets/res/cv.pdf" target="_blank" rel="noopener">Descargar CV</a>
       <nav class="social-links" aria-label="Redes sociales">
         @for (item of items; track item.url) {
           <a class="social-link tip" [href]="item.url" target="_blank" rel="noopener" [attr.data-tooltip]="item.url"
@@ -21,4 +20,4 @@
       </nav>
     </div>
   </div>
-</div>
+</section>

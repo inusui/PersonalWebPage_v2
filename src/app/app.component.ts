@@ -34,7 +34,8 @@ export class AppComponent implements OnInit {
     })
   }
 
-  navigate(url: string) {
-    window.open(url, '_blank');
+  scrollToTop(event: Event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

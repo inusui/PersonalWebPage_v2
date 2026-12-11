@@ -1,20 +1,16 @@
-@if (current(); as cert) {
-  <div class="gallery" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Certificados"
-    (keydown.arrowLeft)="prev()" (keydown.arrowRight)="next()">
-    <img class="slide" [src]="cert.itemImageSrc" [alt]="cert.alt" />
-
-    <button type="button" class="nav prev" (click)="prev()" aria-label="Anterior">
-      <i class="pi pi-chevron-left"></i>
+<div class="grid">
+  @for (cert of images(); track cert.itemImageSrc) {
+    <button type="button" class="cert" (click)="open(cert)" [attr.aria-label]="'Ampliar ' + cert.title">
+      <img [src]="cert.itemImageSrc" [alt]="cert.alt" loading="lazy" />
     </button>
-    <button type="button" class="nav next" (click)="next()" aria-label="Siguiente">
-      <i class="pi pi-chevron-right"></i>
-    </button>
+  }
+</div>
 
-    <div class="indicators">
-      @for (img of images(); track img.itemImageSrc; let i = $index) {
-        <button type="button" class="dot" [class.active]="i === index()" (click)="go(i)"
-          [attr.aria-label]="'Ir al certificado ' + (i + 1)" [attr.aria-current]="i === index()"></button>
-      }
-    </div>
+@if (selected(); as cert) {
+  <div class="overlay" role="dialog" aria-modal="true" [attr.aria-label]="cert.title" (click)="close()">
+    <img class="enlarged" [src]="cert.itemImageSrc" [alt]="cert.alt" (click)="$event.stopPropagation()" />
+    <button type="button" class="close" (click)="close()" aria-label="Cerrar">
+      <i class="pi pi-times"></i>
+    </button>
   </div>
 }

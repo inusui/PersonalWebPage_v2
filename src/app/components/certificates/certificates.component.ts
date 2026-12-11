@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, computed, signal } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, HostListener, signal } from '@angular/core';
 import { DataService } from '../../services/data-service.service';
 
 interface ICertificate {
@@ -16,8 +16,7 @@ interface ICertificate {
 })
 export class CertificatesComponent implements OnInit {
   images = signal<ICertificate[]>([]);
-  index = signal(0);
-  current = computed(() => this.images()[this.index()]);
+  selected = signal<ICertificate | null>(null);
 
   constructor(private data: DataService) {}
 
@@ -27,21 +26,12 @@ export class CertificatesComponent implements OnInit {
     });
   }
 
-  next() {
-    const total = this.images().length;
-    if (total) {
-      this.index.update((i) => (i + 1) % total);
-    }
+  open(cert: ICertificate) {
+    this.selected.set(cert);
   }
 
-  prev() {
-    const total = this.images().length;
-    if (total) {
-      this.index.update((i) => (i - 1 + total) % total);
-    }
-  }
-
-  go(i: number) {
-    this.index.set(i);
+  @HostListener('document:keydown.escape')
+  close() {
+    this.selected.set(null);
   }
 }

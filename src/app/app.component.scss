@@ -1,18 +1,88 @@
 @use "bootstrap/scss/bootstrap";
+@use "common/styles/variables" as *;
 @use "common/styles/chip";
 
 .chip {
   @include chip.chip;
 }
 
-.scale-content {
-  transform: scale(0.7);
-  transform-origin: center;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(18, 18, 18, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border;
+}
+
+.topbar-inner {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
-  margin: -11% 0;
-  height: 100%;
-  width: 100%;
-  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.875rem 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $accent;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent-soft;
+  }
+}
+
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+
+  a {
+    color: $text-muted;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent;
+    }
+  }
+}
+
+section {
+  margin-top: 4.5rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $accent;
+
+  &::before {
+    content: "";
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 2px;
+    background-color: $accent;
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: $border;
+  }
 }

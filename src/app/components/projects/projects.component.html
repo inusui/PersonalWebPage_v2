@@ -3,17 +3,20 @@
     @for (item of products; track item.name; let i = $index) {
       <div class="card">
         <article class="panel">
-          <header class="panel-header">
+          <header class="panel-header" (click)="toggle(i)">
             <img class="avatar" [src]="item.img" [alt]="item.name" />
-            <h3>
-              <a [href]="item.url" target="_blank" rel="noopener" class="tip" [attr.data-tooltip]="item.url">{{ item.name }}</a>
-            </h3>
-            <div class="icons">
-              @for (tech of item.technologies; track tech.name) {
-                <span class="tip" [attr.data-tooltip]="tech.name"><span [class]="tech.icon"></span></span>
-              }
+            <div class="panel-title">
+              <h3>
+                <a [href]="item.url" target="_blank" rel="noopener" class="tip" [attr.data-tooltip]="item.url"
+                  (click)="$event.stopPropagation()">{{ item.name }}</a>
+              </h3>
+              <div class="icons">
+                @for (tech of item.technologies; track tech.name) {
+                  <span class="tip" [attr.data-tooltip]="tech.name"><span [class]="tech.icon"></span></span>
+                }
+              </div>
             </div>
-            <button type="button" class="toggle" (click)="toggle(i)" [attr.aria-expanded]="isOpen(i)"
+            <button type="button" class="toggle" [attr.aria-expanded]="isOpen(i)"
               aria-label="Mostrar u ocultar detalles">
               <i [class]="isOpen(i) ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"></i>
             </button>

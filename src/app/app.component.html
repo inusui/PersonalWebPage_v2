@@ -1,47 +1,46 @@
-<div class="container">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" (click)="scrollToTop($event)">Inusui</a>
+    <nav aria-label="Secciones">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#certificados">Certificados</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container pb-5">
   <app-banner></app-banner>
 
-  <h2 class="my-4">💼 Experiencia Laboral</h2>
-  <div class="mt-1">
-    <div class="row">
-      <app-experience></app-experience>
+  <section id="experiencia">
+    <h2 class="section-title">Experiencia laboral</h2>
+    <app-experience></app-experience>
+  </section>
+
+  <section id="proyectos">
+    <h2 class="section-title">Proyectos personales</h2>
+    <app-projects></app-projects>
+  </section>
+
+  <section id="habilidades">
+    <h2 class="section-title">Habilidades</h2>
+    <div class="d-flex gap-2 flex-wrap">
+      @for (item of icons; track item.name) {
+      <a class="chip tip" [href]="item.url" target="_blank" rel="noopener" [attr.data-tooltip]="item.url">
+        <span [class]="item.icon"></span><span>{{item.name}}</span>
+      </a>
+      }
+      @for (custom of customIcons; track custom.name) {
+      <a class="chip tip" [href]="custom.url" target="_blank" rel="noopener" [attr.data-tooltip]="custom.url">
+        <span [class]="custom.icon"></span><span>{{custom.name}}</span>
+      </a>
+      }
     </div>
-  </div>
+  </section>
 
-  <h2 class="my-4"> <img src="../../../assets/images/gif/link.gif" height="40"
-      (click)="navigate('https://wifflegif.com/gifs/706312-pixel-art-nintendo-gif')" style="cursor: pointer;" />
-    Proyectos Personales</h2>
-  <div class="mt-1">
-    <div class="row">
-      <app-projects></app-projects>
-    </div>
-  </div>
-
-  <h2 class="my-4"> <img src="../../../assets/images/gif/dino_coffe.gif" height="50" style="border-radius: 50%;" />
-    Habilidades</h2>
-  <div class="d-flex gap-2 flex-wrap">
-    @for (item of icons; track item.name) {
-    <a class="chip tip" [href]="item.url" target="_blank" rel="noopener" [attr.data-tooltip]="item.url">
-      <span [class]="item.icon"></span><span>{{item.name}}</span>
-    </a>
-    }
-    @for (custom of customIcons; track custom.name) {
-    <a class="chip tip" [href]="custom.url" target="_blank" rel="noopener" [attr.data-tooltip]="custom.url">
-      <span [class]="custom.icon"></span><span>{{custom.name}}</span>
-    </a>
-    }
-  </div>
-
-
-  <h2 class="my-4">
-    <i class="mdi mdi-certificate" style="font-size: 2rem"></i>
-    Certificados
-  </h2>
-
-  <div class="d-flex justify-content-center align-items-center">
-    <div class="scale-content">
-      <app-certificates></app-certificates>
-    </div>
-  </div>
-
-</div>
+  <section id="certificados">
+    <h2 class="section-title">Certificados</h2>
+    <app-certificates></app-certificates>
+  </section>
+</main>
