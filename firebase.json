@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "inusui",
     "public": "dist/inusui/browser",
     "ignore": [
       "firebase.json",
