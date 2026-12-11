@@ -23,7 +23,7 @@ La app queda en `http://localhost:4200`.
 
 ## Despliegue
 
-El despliegue es automático: al hacer push a la rama `deploy`, el workflow [deploy.yml](.github/workflows/deploy.yml) compila el proyecto y lo publica en Firebase Hosting (`dist/inusui/browser`).
+El despliegue es automático: al hacer merge (push) a `master`, el workflow [deploy.yml](.github/workflows/deploy.yml) compila el proyecto y lo publica en Firebase Hosting (`dist/inusui/browser`).
 
 Para desplegar a mano:
 
