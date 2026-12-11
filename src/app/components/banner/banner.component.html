@@ -11,17 +11,14 @@
         <img src="../../../assets/images/MyPic.png" class="MyPic">
       </div>
       <p class="details">Software Developer | Panama </p>
-      <p-tabs class="social-links">
-        <p-tablist>
-          @for (item of items; track item.url; let i = $index) {
-            <p-tab [value]="i">
-              <a class="social-link" [href]="item.url" target="_blank" rel="noopener" [pTooltip]="item.url ?? ''">
-                <img [class]="item.icon" alt="" [src]="item['image']" style="width: 2rem" />
-              </a>
-            </p-tab>
-          }
-        </p-tablist>
-      </p-tabs>
+      <nav class="social-links" aria-label="Redes sociales">
+        @for (item of items; track item.url) {
+          <a class="social-link tip" [href]="item.url" target="_blank" rel="noopener" [attr.data-tooltip]="item.url"
+            [attr.aria-label]="item.url">
+            <i [class]="item.icon"></i>
+          </a>
+        }
+      </nav>
     </div>
   </div>
 </div>

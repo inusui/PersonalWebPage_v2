@@ -1,29 +1,35 @@
 <div class="container">
   <div class="card-container">
-    @for (item of products; track item) {
+    @for (item of products; track item.name; let i = $index) {
       <div class="card">
-        <p-panel [toggleable]="true" [collapsed]="true">
-          <ng-template pTemplate="header">
-            <p-avatar image="{{item.img}}" size="xlarge" shape="circle"></p-avatar>
-            <h3 (click)="goTo(item.url)"  pTooltip="{{item.url}}"
-            [style]="{'cursor': 'pointer', 'margin-left': '0.5rem', 'margin-right': '0.5rem'}">{{ item.name }}</h3>
-            @for (tech of item.technologies; track tech) {
-              <div class="icons">
-                <span class="{{tech.icon}}" pTooltip="{{tech.name}}" tooltipPosition="top"
-                style="text-align: right;"></span>
-              </div>
-            }
-          </ng-template>
-          {{ item.description }}
-          <br />
-          @if (item.haveRepository) {
-            <p-chip (click)="goTo(item.repository)" label="Ver repositorio"
-          icon="mdi mdi-github" [style]="{
-          'cursor': 'pointer',
-          'margin-top': '0.5rem'
-        }"></p-chip>
+        <article class="panel">
+          <header class="panel-header">
+            <img class="avatar" [src]="item.img" [alt]="item.name" />
+            <h3>
+              <a [href]="item.url" target="_blank" rel="noopener" class="tip" [attr.data-tooltip]="item.url">{{ item.name }}</a>
+            </h3>
+            <div class="icons">
+              @for (tech of item.technologies; track tech.name) {
+                <span class="tip" [attr.data-tooltip]="tech.name"><span [class]="tech.icon"></span></span>
+              }
+            </div>
+            <button type="button" class="toggle" (click)="toggle(i)" [attr.aria-expanded]="isOpen(i)"
+              aria-label="Mostrar u ocultar detalles">
+              <i [class]="isOpen(i) ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"></i>
+            </button>
+          </header>
+          @if (isOpen(i)) {
+            <div class="panel-body">
+              {{ item.description }}
+              <br />
+              @if (item.haveRepository) {
+                <a class="chip" [href]="item.repository" target="_blank" rel="noopener">
+                  <span class="mdi mdi-github"></span><span>Ver repositorio</span>
+                </a>
+              }
+            </div>
           }
-        </p-panel>
+        </article>
       </div>
     }
   </div>

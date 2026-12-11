@@ -1,0 +1,25 @@
+@use "variables" as *;
+
+// Se usa como mixin y no como clase global para ganarle en especificidad
+// al reboot de Bootstrap, que está encapsulado dentro de AppComponent.
+@mixin chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 16px;
+  background-color: $surface-raised;
+  color: $text;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $surface-hover;
+    color: $text;
+    text-decoration: none;
+  }
+}

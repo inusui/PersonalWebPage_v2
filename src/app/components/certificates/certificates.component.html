@@ -1,19 +1,20 @@
-<div class="card">
-    <p-galleria 
-        [value]="images" 
-        [showThumbnails]="false"
-        [showIndicators]="true"
-        [responsiveOptions]="responsiveOptions"
-        [containerStyle]="{ 'max-width': '100%' }" 
-        [numVisible]="3" [circular]="true" 
-        [showItemNavigators]="true">
-        <ng-template pTemplate="item" let-item>
-            <img [src]="item.itemImageSrc" style="width: 100%;" />
-        </ng-template>
-        <ng-template pTemplate="thumbnail" let-item>
-            <div class="grid grid-nogutter justify-content-center">
-                <img [src]="item.thumbnailImageSrc" />
-            </div>
-        </ng-template>
-    </p-galleria>
-</div>
+@if (current(); as cert) {
+  <div class="gallery" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Certificados"
+    (keydown.arrowLeft)="prev()" (keydown.arrowRight)="next()">
+    <img class="slide" [src]="cert.itemImageSrc" [alt]="cert.alt" />
+
+    <button type="button" class="nav prev" (click)="prev()" aria-label="Anterior">
+      <i class="pi pi-chevron-left"></i>
+    </button>
+    <button type="button" class="nav next" (click)="next()" aria-label="Siguiente">
+      <i class="pi pi-chevron-right"></i>
+    </button>
+
+    <div class="indicators">
+      @for (img of images(); track img.itemImageSrc; let i = $index) {
+        <button type="button" class="dot" [class.active]="i === index()" (click)="go(i)"
+          [attr.aria-label]="'Ir al certificado ' + (i + 1)" [attr.aria-current]="i === index()"></button>
+      }
+    </div>
+  </div>
+}

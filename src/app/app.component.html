@@ -20,14 +20,15 @@
   <h2 class="my-4"> <img src="../../../assets/images/gif/dino_coffe.gif" height="50" style="border-radius: 50%;" />
     Habilidades</h2>
   <div class="d-flex gap-2 flex-wrap">
-    @for (item of icons; track item) {
-    <p-chip label="{{item.name}}" icon="{{item.icon}}" pTooltip="{{item.url}}" tooltipPosition="top"
-      (click)="navigate(item.url)" [style]="{'cursor': 'pointer'}" />
+    @for (item of icons; track item.name) {
+    <a class="chip tip" [href]="item.url" target="_blank" rel="noopener" [attr.data-tooltip]="item.url">
+      <span [class]="item.icon"></span><span>{{item.name}}</span>
+    </a>
     }
-    @for (custom of customIcons; track custom) {
-    <div class="chip" (click)="navigate(custom.url)" pTooltip="{{custom.url}}" tooltipPosition="top">
-      <span class="{{custom.icon}}"></span><span>{{custom.name}}</span>
-    </div>
+    @for (custom of customIcons; track custom.name) {
+    <a class="chip tip" [href]="custom.url" target="_blank" rel="noopener" [attr.data-tooltip]="custom.url">
+      <span [class]="custom.icon"></span><span>{{custom.name}}</span>
+    </a>
     }
   </div>
 

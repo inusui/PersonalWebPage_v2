@@ -66,16 +66,28 @@
   color: #666;
 }
 
-.social-links ::ng-deep .p-tablist-tab-list {
+.social-links {
+  display: flex;
   justify-content: center;
-}
-
-.social-links ::ng-deep p-tab {
-  padding: 0;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .social-link {
   display: flex;
-  align-items: center;
-  padding: 1rem 1.125rem;
+  padding: 0.75rem 1.125rem;
+  color: rgba(255, 255, 255, 0.87);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  i {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #ce93d8;
+    border-bottom-color: #ce93d8;
+  }
 }

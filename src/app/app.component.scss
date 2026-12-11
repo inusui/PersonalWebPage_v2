@@ -1,13 +1,8 @@
 @use "bootstrap/scss/bootstrap";
+@use "common/styles/chip";
 
 .chip {
-  cursor: pointer;
-  padding: 0.6rem 1.3rem;
-  border-radius: 14px;
-  background-color: #2a2a2a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include chip.chip;
 }
 
 .scale-content {

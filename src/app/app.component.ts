@@ -1,7 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { TagModule } from 'primeng/tag';
-import { PrimeNgModule } from './common/PrimeNgModule';
 import { BannerComponent } from './components/banner/banner.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -12,13 +10,11 @@ import { CertificatesComponent } from "./components/certificates/certificates.co
 @Component({
     selector: 'app-root',
     imports: [
-    BannerComponent,
-    PrimeNgModule,
-    ProjectsComponent,
-    ExperienceComponent,
-    TagModule,
-    CertificatesComponent
-],
+        BannerComponent,
+        ProjectsComponent,
+        ExperienceComponent,
+        CertificatesComponent
+    ],
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'

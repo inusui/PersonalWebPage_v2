@@ -1,0 +1,13 @@
+@use "variables" as *;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: $bg;
+  color: $text;
+  font-family: $font-family;
+  line-height: 1.5;
+}

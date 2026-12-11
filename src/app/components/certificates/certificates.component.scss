@@ -1,5 +1,68 @@
-::ng-deep .p-galleria .p-galleria-item-nav {
-    background: black;
-    opacity: 0.2;
-    color: #A5D6A7;
+@use "../../common/styles/variables" as *;
+
+.gallery {
+  position: relative;
+  max-width: 100%;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid $accent-green;
+    outline-offset: 4px;
+  }
+}
+
+.slide {
+  display: block;
+  width: 100%;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: $accent-green;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+.prev {
+  left: 0.5rem;
+}
+
+.next {
+  right: 0.5rem;
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0 0.25rem;
+}
+
+.dot {
+  width: 2rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+
+  &.active {
+    background-color: $accent-green;
+  }
 }
