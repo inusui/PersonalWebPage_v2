@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { TagModule } from 'primeng/tag';
 import { PrimeNgModule } from './common/PrimeNgModule';
@@ -20,6 +20,7 @@ import { CertificatesComponent } from "./components/certificates/certificates.co
     CertificatesComponent
 ],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {

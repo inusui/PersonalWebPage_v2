@@ -2,7 +2,7 @@ import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { providePrimeNG } from 'primeng/config';
@@ -30,7 +30,7 @@ const InusuiPreset = definePreset(Material, {
 
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), provideClientHydration(), provideAnimations(), provideHttpClient(withFetch()),
+  providers: [provideRouter(routes), provideClientHydration(withNoIncrementalHydration()), provideAnimations(), provideHttpClient(withFetch()),
     providePrimeNG({
       theme: {
         preset: InusuiPreset,

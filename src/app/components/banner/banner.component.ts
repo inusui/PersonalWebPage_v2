@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TabsModule } from 'primeng/tabs';
 import { MenuItem } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
@@ -10,6 +10,7 @@ import { privateData } from '../../common/constans';
     selector: 'app-banner',
     imports: [TabsModule, ChipModule, AvatarModule, TooltipModule],
     templateUrl: './banner.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './banner.component.scss'
 })
 export class BannerComponent implements OnInit {

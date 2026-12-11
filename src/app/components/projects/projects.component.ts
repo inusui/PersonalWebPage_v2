@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { DataService } from '../../services/data-service.service';
 import { PrimeNgModule } from '../../common/PrimeNgModule';
@@ -11,6 +11,7 @@ import { TooltipModule } from 'primeng/tooltip';
     selector: 'app-projects',
     imports: [PrimeNgModule, RouterModule, PanelModule, TooltipModule],
     templateUrl: './projects.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent implements OnInit {
