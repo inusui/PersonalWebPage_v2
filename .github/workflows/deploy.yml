@@ -41,6 +41,8 @@ jobs:
       uses: actions/checkout@v4
       with:
         fetch-depth: 0
+        # master está protegida: el push del release necesita un token con bypass.
+        token: ${{ secrets.RELEASE_TOKEN || github.token }}
 
     - name: Set up Node.js
       uses: actions/setup-node@v4
