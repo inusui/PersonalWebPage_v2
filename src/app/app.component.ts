@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { NgFor } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { PrimeNgModule } from './common/PrimeNgModule';
 import { BannerComponent } from './components/banner/banner.component';
@@ -9,18 +10,18 @@ import { ISkills } from './common/interfaces/ISkills';
 import { CertificatesComponent } from "./components/certificates/certificates.component";
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    BannerComponent,
-    PrimeNgModule,
-    ProjectsComponent,
-    ExperienceComponent,
-    TagModule,
-    CertificatesComponent
-],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    imports: [
+        NgFor,
+        BannerComponent,
+        PrimeNgModule,
+        ProjectsComponent,
+        ExperienceComponent,
+        TagModule,
+        CertificatesComponent
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   icons: ISkills[] = [];

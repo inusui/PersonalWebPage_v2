@@ -65,3 +65,17 @@
 .profile-info .details {
   color: #666;
 }
+
+.social-links ::ng-deep .p-tablist-tab-list {
+  justify-content: center;
+}
+
+.social-links ::ng-deep p-tab {
+  padding: 0;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.125rem;
+}

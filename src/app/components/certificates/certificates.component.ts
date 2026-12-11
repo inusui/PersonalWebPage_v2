@@ -3,11 +3,10 @@ import { GalleriaModule } from 'primeng/galleria';
 import { DataService } from '../../services/data-service.service';
 
 @Component({
-  selector: 'app-certificates',
-  standalone: true,
-  imports: [GalleriaModule],
-  templateUrl: './certificates.component.html',
-  styleUrl: './certificates.component.scss',
+    selector: 'app-certificates',
+    imports: [GalleriaModule],
+    templateUrl: './certificates.component.html',
+    styleUrl: './certificates.component.scss'
 })
 export class CertificatesComponent implements OnInit {
   images: any[] | undefined;

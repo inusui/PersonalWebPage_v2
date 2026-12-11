@@ -6,6 +6,7 @@ import { ChipModule } from 'primeng/chip';
 import { FieldsetModule } from 'primeng/fieldset';
 import { MenuModule } from 'primeng/menu';
 import { AvatarModule } from 'primeng/avatar';
+import { TooltipModule } from 'primeng/tooltip';
 
 @NgModule({
   imports: [
@@ -15,7 +16,8 @@ import { AvatarModule } from 'primeng/avatar';
     CardModule,
     CarouselModule,
     ChipModule,
-    AvatarModule
+    AvatarModule,
+    TooltipModule
   ],
   exports: [
     MenuModule,
@@ -24,7 +26,8 @@ import { AvatarModule } from 'primeng/avatar';
     CardModule,
     CarouselModule,
     ChipModule,
-    AvatarModule
+    AvatarModule,
+    TooltipModule
   ],
 })
 export class PrimeNgModule {}
