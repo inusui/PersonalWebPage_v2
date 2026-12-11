@@ -1,20 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, signal } from '@angular/core';
+
 import { DataService } from '../../services/data-service.service';
-import { PrimeNgModule } from '../../common/PrimeNgModule';
-import { RouterModule } from '@angular/router';
 import { IProject } from '../../common/interfaces/IProject';
-import { PanelModule } from 'primeng/panel';
-import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
-  selector: 'app-projects',
-  standalone: true,
-  imports: [PrimeNgModule, RouterModule, PanelModule, TooltipModule],
-  templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss',
+    selector: 'app-projects',
+    imports: [],
+    templateUrl: './projects.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent implements OnInit {
   products: IProject[] = [];
+  private readonly expanded = signal<ReadonlySet<number>>(new Set());
 
   constructor(private dataService: DataService) {}
 
@@ -24,7 +22,15 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  goTo(url: string) {
-    window.open(url, '_blank');
+  isOpen(index: number): boolean {
+    return this.expanded().has(index);
+  }
+
+  toggle(index: number): void {
+    const next = new Set(this.expanded());
+    if (!next.delete(index)) {
+      next.add(index);
+    }
+    this.expanded.set(next);
   }
 }

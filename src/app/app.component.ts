@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { TagModule } from 'primeng/tag';
-import { PrimeNgModule } from './common/PrimeNgModule';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { BannerComponent } from './components/banner/banner.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -9,18 +8,16 @@ import { ISkills } from './common/interfaces/ISkills';
 import { CertificatesComponent } from "./components/certificates/certificates.component";
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    BannerComponent,
-    PrimeNgModule,
-    ProjectsComponent,
-    ExperienceComponent,
-    TagModule,
-    CertificatesComponent
-],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    imports: [
+        BannerComponent,
+        ProjectsComponent,
+        ExperienceComponent,
+        CertificatesComponent
+    ],
+    templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   icons: ISkills[] = [];
@@ -37,7 +34,8 @@ export class AppComponent implements OnInit {
     })
   }
 
-  navigate(url: string) {
-    window.open(url, '_blank');
+  scrollToTop(event: Event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

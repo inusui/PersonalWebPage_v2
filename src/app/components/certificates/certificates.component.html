@@ -1,19 +1,16 @@
-<div class="card">
-    <p-galleria 
-        [value]="images" 
-        [showThumbnails]="false"
-        [showIndicators]="true"
-        [responsiveOptions]="responsiveOptions"
-        [containerStyle]="{ 'max-width': '100%' }" 
-        [numVisible]="3" [circular]="true" 
-        [showItemNavigators]="true">
-        <ng-template pTemplate="item" let-item>
-            <img [src]="item.itemImageSrc" style="width: 100%;" />
-        </ng-template>
-        <ng-template pTemplate="thumbnail" let-item>
-            <div class="grid grid-nogutter justify-content-center">
-                <img [src]="item.thumbnailImageSrc" />
-            </div>
-        </ng-template>
-    </p-galleria>
+<div class="grid">
+  @for (cert of images(); track cert.itemImageSrc) {
+    <button type="button" class="cert" (click)="open(cert)" [attr.aria-label]="'Ampliar ' + cert.title">
+      <img [src]="cert.itemImageSrc" [alt]="cert.alt" loading="lazy" />
+    </button>
+  }
 </div>
+
+@if (selected(); as cert) {
+  <div class="overlay" role="dialog" aria-modal="true" [attr.aria-label]="cert.title" (click)="close()">
+    <img class="enlarged" [src]="cert.itemImageSrc" [alt]="cert.alt" (click)="$event.stopPropagation()" />
+    <button type="button" class="close" (click)="close()" aria-label="Cerrar">
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+}

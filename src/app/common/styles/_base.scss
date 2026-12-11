@@ -1,0 +1,26 @@
+@use "variables" as *;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background-color: $bg;
+  color: $text;
+  font-family: $font-family;
+  line-height: 1.55;
+}
+
+a {
+  color: $accent;
+
+  &:hover {
+    color: $accent-soft;
+  }
+}

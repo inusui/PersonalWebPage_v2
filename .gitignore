@@ -45,3 +45,4 @@ package-lock.json
 
 #Firebase cache
 .firebase/
+CLAUDE.md
