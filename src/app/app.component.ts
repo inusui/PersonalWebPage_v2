@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgFor } from '@angular/common';
+
 import { TagModule } from 'primeng/tag';
 import { PrimeNgModule } from './common/PrimeNgModule';
 import { BannerComponent } from './components/banner/banner.component';
@@ -12,14 +12,13 @@ import { CertificatesComponent } from "./components/certificates/certificates.co
 @Component({
     selector: 'app-root',
     imports: [
-        NgFor,
-        BannerComponent,
-        PrimeNgModule,
-        ProjectsComponent,
-        ExperienceComponent,
-        TagModule,
-        CertificatesComponent
-    ],
+    BannerComponent,
+    PrimeNgModule,
+    ProjectsComponent,
+    ExperienceComponent,
+    TagModule,
+    CertificatesComponent
+],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
 })

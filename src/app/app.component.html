@@ -20,12 +20,15 @@
   <h2 class="my-4"> <img src="../../../assets/images/gif/dino_coffe.gif" height="50" style="border-radius: 50%;" />
     Habilidades</h2>
   <div class="d-flex gap-2 flex-wrap">
-    <p-chip *ngFor="let item of icons" label="{{item.name}}" icon="{{item.icon}}" pTooltip="{{item.url}}"
-      tooltipPosition="top" (click)="navigate(item.url)" [style]="{'cursor': 'pointer'}" />
-    <div class="chip" *ngFor="let custom of customIcons" (click)="navigate(custom.url)" pTooltip="{{custom.url}}"
-      tooltipPosition="top">
+    @for (item of icons; track item) {
+    <p-chip label="{{item.name}}" icon="{{item.icon}}" pTooltip="{{item.url}}" tooltipPosition="top"
+      (click)="navigate(item.url)" [style]="{'cursor': 'pointer'}" />
+    }
+    @for (custom of customIcons; track custom) {
+    <div class="chip" (click)="navigate(custom.url)" pTooltip="{{custom.url}}" tooltipPosition="top">
       <span class="{{custom.icon}}"></span><span>{{custom.name}}</span>
     </div>
+    }
   </div>
 
 
