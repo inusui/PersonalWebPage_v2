@@ -1,3 +1,6 @@
+@use "../../common/styles/variables" as *;
+@use "../../common/styles/chip";
+
 .container {
   display: flex;
   justify-content: center;
@@ -46,14 +49,94 @@
   }
 }
 
-h3:hover {
-  color: #007bff;
+.panel {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: 16px;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: $accent;
+  }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  h3:hover {
+    color: $link-hover;
+  }
+}
+
+.avatar {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.toggle {
+  flex: none;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $text;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $surface-raised;
+  }
+}
+
+.panel-body {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid $border;
+}
+
+.chip {
+  @include chip.chip;
+  margin-top: 0.5rem;
+}
+
+.panel-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 0.2rem;
+  align-items: center;
+  gap: 0.75rem;
+  color: $text;
+  font-size: 1.4rem;
+  line-height: 1;
   text-align: left;
+
+  ::ng-deep .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 0;
+  }
 }

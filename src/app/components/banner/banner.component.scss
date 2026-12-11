@@ -1,67 +1,111 @@
-.details {
-  text-align: center;
-}
+@use "../../common/styles/variables" as *;
 
-.line {
-  margin: 1rem auto;
+.hero {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding: 3rem;
+  border: 1px solid $border;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #1f3326 0%, $surface 55%, $surface 100%);
 }
 
-.MyPic {
-  max-width: 15%;
-  height: auto;
-  margin: 0 1rem;
+.my-pic {
+  width: 168px;
+  height: 168px;
+  flex: none;
+  border: 3px solid $accent;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-@media (max-width: 768px) {
-  .MyPic {
-    max-width: 20%;
+.hero-info {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $accent-soft;
+}
+
+h1 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 700;
+
+  i {
+    font-weight: 400;
+    color: $accent;
+  }
+}
+
+p {
+  margin: 0 0 1.25rem;
+  max-width: 40rem;
+  color: #c4c4c4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: $accent;
+  color: #1a1a1a;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $accent-soft;
+    color: #1a1a1a;
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.social-link {
+  display: flex;
+  padding: 0.5rem 0.75rem;
+  color: $text;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  i {
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+    border-bottom-color: $accent;
   }
 }
 
 @media (max-width: 576px) {
-  .MyPic {
-    max-width: 25%;
+  .hero {
+    padding: 2rem 1.5rem;
+    justify-content: center;
+    text-align: center;
   }
-}
 
-@media screen and (max-width: 576px) {
-  .line {
-    flex-direction: column;
-    align-items: center;
+  .actions {
+    justify-content: center;
   }
-  .MyPic {
-    max-width: 25%;
-  }
-}
-.content {
-  background-color: rgb(30, 30, 30);
-  border-radius: 15px;
-}
-
-.profile {
-  display: flex;
-  align-items: center;
-  padding: 20px;
-}
-
-.profile-info {
-  display: flex;
-  flex-direction: column;
-  margin: 1rem;
-}
-
-.profile-info h1 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.profile-info p {
-  margin: 5px 0;
-  color: #666;
-}
-
-.profile-info .details {
-  color: #666;
 }
